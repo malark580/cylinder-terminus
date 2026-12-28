@@ -1,0 +1,30 @@
+# Cylinder Lite for Cyanide Terminus
+
+Experimental JavaScript reimplementation of selected [Cylinder](https://github.com/rweichler/cylinder) Home Screen effects by rweichler and contributors. No original Lua, binaries or assets are included.
+
+## Install
+
+1. Open [Cyanide Terminus](https://github.com/kolbicz/Cyanide-terminus) and add this source in RepoTweaks Store.
+
+   `https://raw.githubusercontent.com/malark580/cylinder-terminus/main/repotweaks.json`
+
+2. Install and enable **Cylinder Lite**. Pick a slider value and apply the tweaks.
+3. Swipe between two regular Home Screen pages. Try a slow swipe first.
+
+Alternatively save [Cylinder.js](https://raw.githubusercontent.com/malark580/cylinder-terminus/main/Cylinder.js) to Files and import it in QuickLoader. Use one loader at a time.
+
+| Value | Page effect |
+| --- | --- |
+| 1 | Outward cube turn |
+| 2 | Inward cube turn |
+| 3 | Fade |
+| 4 | Zoom |
+| 5 | Full page spin |
+
+## Compatibility and recovery
+
+Version 0.1.0 has passed simulated bridge tests only. No iPhone or iOS build has been verified. This is a partial port. It has no Lua loader, individual icon effects or perspective projection. The cube modes use a horizontal shift and Y rotation. The script expects SBIconListView pages directly under the Home Screen pager and UIKit's usual boxed geometry descriptions.
+
+The script polls every 40 ms while Cyanide keeps the JavaScript session active. Suspension can stop the effect. Bridge latency can cause dropped frames and polling can increase battery use. Each animation expires after 160 ms. The runner has no script teardown callback, so stopping it may leave retained objects until respring. As with other SpringBoard tweaks, a crash or respring is possible. Disable the tweak and reapply, then respring if needed.
+
+Run `node test.cjs` to check the mock bridge. On hardware check the Cylinder log, both swipe directions, cancellation, layout changes and timer survival after leaving Cyanide.
