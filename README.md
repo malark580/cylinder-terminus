@@ -2,7 +2,9 @@
 
 Experimental JavaScript reimplementation of selected [Cylinder](https://github.com/rweichler/cylinder) Home Screen effects by rweichler and contributors. No original Lua, binaries or assets are included.
 
-## Install
+> **Unavailable on iOS 27.** [Cyanide Terminus Beta 4](https://github.com/kolbicz/Cyanide-terminus/blob/beta-4/Cyanide/ios27_availability.m#L45-L46) disables both RepoTweaks and QuickLoader on iOS 27. This script needs a running JavaScript timer to track swipes.
+
+## Install on builds with live JavaScript support
 
 1. Open [Cyanide Terminus](https://github.com/kolbicz/Cyanide-terminus) and add this source in RepoTweaks Store.
 
