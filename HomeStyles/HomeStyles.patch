@@ -1,0 +1,43 @@
+--- a/Cyanide/SettingsViewController.m
++++ b/Cyanide/SettingsViewController.m
+@@ -16619,6 +16619,10 @@
+ - (NSArray<NSDictionary *> *)layoutExtrasRows
+ {
+     return @[
++        @{ @"kind": @"button", @"action": @"home-style", @"title": @"Orbit • 82% home / 104% dock", @"styleValues": @[@8, @8, @42, @0, @0, @0, @82, @104] },
++        @{ @"kind": @"button", @"action": @"home-style", @"title": @"Pocket • 70% home / 80% dock", @"styleValues": @[@4, @4, @0, @0, @6, @6, @70, @80] },
++        @{ @"kind": @"button", @"action": @"home-style", @"title": @"Gallery • 86% home / 94% dock", @"styleValues": @[@18, @18, @14, @14, @0, @0, @86, @94] },
++        @{ @"kind": @"button", @"action": @"home-style", @"title": @"Default • 100% home / 100% dock", @"styleValues": @[@0, @0, @0, @0, @0, @0, @100, @100] },
+         @{ @"kind": @"number", @"key": kSettingsLayoutHomeExtraLeft,
+            @"title": @"Home extra left",   @"min": @0,  @"max": @300, @"step": @1, @"unit": @"pt", @"default": @0 },
+         @{ @"kind": @"number", @"key": kSettingsLayoutHomeExtraRight,
+@@ -22763,6 +22767,29 @@
+         return;
+     }
+ 
++    if (indexPath.section == SectionLayoutExtras) {
++        NSDictionary *row = [self rowsForSection:indexPath.section][indexPath.row];
++        if (![row[@"action"] isEqualToString:@"home-style"]) return;
++        NSArray<NSNumber *> *values = row[@"styleValues"];
++        NSArray<NSString *> *keys = @[
++            kSettingsLayoutHomeExtraLeft,
++            kSettingsLayoutHomeExtraRight,
++            kSettingsLayoutHomeExtraTop,
++            kSettingsLayoutHomeExtraBottom,
++            kSettingsLayoutDockExtraLeft,
++            kSettingsLayoutDockExtraRight,
++            kSettingsLayoutHomeScalePct,
++            kSettingsLayoutDockScalePct
++        ];
++        if (values.count != keys.count) return;
++        NSUserDefaults *defaults = NSUserDefaults.standardUserDefaults;
++        for (NSUInteger i = 0; i < keys.count; ++i) {
++            [defaults setInteger:values[i].integerValue forKey:keys[i]];
++        }
++        [tableView reloadData];
++        return;
++    }
++
+     if (indexPath.section == SectionSBC) {
+         NSDictionary *row = [self rowsForSection:indexPath.section][indexPath.row];
+         if ([row[@"action"] isEqualToString:@"sbc-dock-app-pick"]) {
