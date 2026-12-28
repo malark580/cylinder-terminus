@@ -4,7 +4,10 @@
   "tweaks": [{
     "id": "malark580.cylinder-lite",
     "name": "Cylinder Lite",
-    "description": "Experimental Home Screen page transitions. Choose 1 Cube, 2 Inside, 3 Fade, 4 Zoom or 5 Spin. Requires active JS timers. Untested on hardware.",
+    "maxIOS": "26",
+    "compatibilityNote": "Requires live JavaScript support. Untested on hardware.",
+    "unsupportedMessage": "Cyanide Terminus Beta 4 disables RepoTweaks and QuickLoader on iOS 27.",
+    "description": "Unavailable on iOS 27. Experimental Home Screen page transitions. Choose 1 Cube, 2 Inside, 3 Fade, 4 Zoom or 5 Spin. Requires active JS timers. Untested on hardware.",
     "version": "0.1.0",
     "author": "malark580",
     "symbol": "cube",
